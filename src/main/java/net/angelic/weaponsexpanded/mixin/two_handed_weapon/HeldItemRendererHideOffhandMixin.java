@@ -5,6 +5,8 @@ import net.angelic.weaponsexpanded.item.custom.BastardSwordItem;
 import net.angelic.weaponsexpanded.item.custom.ChainCrossbowItem;
 import net.angelic.weaponsexpanded.item.custom.HalberdItem;
 import net.angelic.weaponsexpanded.util.tags.ModItemTags;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
@@ -37,7 +39,12 @@ public abstract class HeldItemRendererHideOffhandMixin {
     ) {
         if (hand != InteractionHand.OFF_HAND) return;
 
-        boolean isTwoHanded = itemStack.is(ModItemTags.TWOHANDED);
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+
+        ItemStack main = player.getMainHandItem();
+
+        boolean isTwoHanded = main.is(ModItemTags.TWOHANDED);
 
         if (isTwoHanded) {
             ci.cancel();
@@ -46,8 +53,8 @@ public abstract class HeldItemRendererHideOffhandMixin {
 
         boolean isTwoHandedBastardSword;
 
-        if (itemStack.getItem() instanceof BastardSwordItem bastardSword) {
-            isTwoHandedBastardSword = bastardSword.isTwoHanded(itemStack);
+        if (main.getItem() instanceof BastardSwordItem bastardSword) {
+            isTwoHandedBastardSword = bastardSword.isTwoHanded(main);
         } else {
             isTwoHandedBastardSword = false;
         }
@@ -59,8 +66,8 @@ public abstract class HeldItemRendererHideOffhandMixin {
 
         boolean isTwoHandedHalberd;
 
-        if (itemStack.getItem() instanceof HalberdItem halberd) {
-            isTwoHandedHalberd = !halberd.isPiercing(itemStack);
+        if (main.getItem() instanceof HalberdItem halberd) {
+            isTwoHandedHalberd = !halberd.isPiercing(main);
         } else {
             isTwoHandedHalberd = false;
         }
@@ -70,12 +77,13 @@ public abstract class HeldItemRendererHideOffhandMixin {
             return;
         }
 
-        boolean isChainCrossbow = itemStack.getItem() instanceof ChainCrossbowItem;
+        boolean isChainCrossbow = main.getItem() instanceof ChainCrossbowItem;
         if (!isChainCrossbow) return;
 
-        boolean mainIsCharged = CrossbowItem.isCharged(itemStack);
+        boolean mainIsCharged = CrossbowItem.isCharged(main);
+        boolean mainIsBeingUsed = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND;
 
-        if (mainIsCharged) {
+        if (mainIsCharged || mainIsBeingUsed) {
             ci.cancel();
         }
     }
