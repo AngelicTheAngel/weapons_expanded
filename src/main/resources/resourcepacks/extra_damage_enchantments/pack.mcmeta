@@ -1,7 +1,8 @@
 {
   "pack": {
     "description": "Weapons Expanded extra enchantments",
-    "pack_format": 88,
-    "supported_formats": 107
+    "pack_format": 97,
+    "min_format": 97,
+    "max_format": 97
   }
 }
