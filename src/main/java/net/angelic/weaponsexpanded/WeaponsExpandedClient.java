@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.TippableArrowRenderer;
 import net.minecraft.network.chat.Component;
@@ -38,8 +39,8 @@ public class WeaponsExpandedClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ModEntities.HEAVY_ARROW, HeavyArrowEntityRenderer::new);
-        EntityRenderers.register(ModEntities.EXPLOSIVE_ARROW, TippableArrowRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.HEAVY_ARROW, HeavyArrowEntityRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.EXPLOSIVE_ARROW, TippableArrowRenderer::new);
 
         ItemTooltipCallback.EVENT.register((stack, context, flag, tooltip) -> {
             if(stack.is(ModItemTags.TWOHANDED)) {

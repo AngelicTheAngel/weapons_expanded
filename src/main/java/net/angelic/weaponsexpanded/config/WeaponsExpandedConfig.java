@@ -34,7 +34,7 @@ public final class WeaponsExpandedConfig {
     public boolean enableFletcherTrades = true;                   // enabled by default
     public boolean altTwoHandedSwordHandling = false;             // disabled by default
     public boolean disableExtraDurabilityDamageForAxes = true;    // enabled by default
-    public boolean frostbitePotionRecipe = true;                  // enabled by default
+    public boolean frostbitePotionRecipe = false;                  // enabled by default
     public boolean weaponModeSwapSetsShieldCooldown = false;      // disabled by default
     public boolean dynamiteArrowsDestroyBlocks = true;            // enabled by default
     public int dynamiteArrowDurabilityDamage = 4;                 // 4 by default

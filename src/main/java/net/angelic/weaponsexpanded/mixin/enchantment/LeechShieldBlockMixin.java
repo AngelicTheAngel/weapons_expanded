@@ -17,6 +17,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.Optional;
+
 @Mixin(LivingEntity.class)
 public abstract class LeechShieldBlockMixin {
 
@@ -24,56 +26,48 @@ public abstract class LeechShieldBlockMixin {
             method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"
+                    target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"
             )
     )
-    private float weaponsexpanded$leechAndDisableBlocking(
+    private Optional<Float> weaponsexpanded$leechAndDisableBlocking(
             LivingEntity defender,
             ServerLevel level,
             DamageSource source,
             float damage,
-            Operation<Float> original
+            Operation<Optional<Float>> original
     ) {
         ItemStack blockingItem = defender.getItemBlockingWith(); // null if not actually blocking
         int damageBefore = (blockingItem != null && blockingItem.isDamageableItem()) ? blockingItem.getDamageValue() : 0;
 
-        float blocked = original.call(defender, level, source, damage);
-        if (blocked <= 0.0F) {
-            return blocked;
+        Optional<Float> result = original.call(defender, level, source, damage);
+        if (result.isEmpty() || blockingItem == null) {
+            return result;
         }
 
-        // If attacker is using a weapon that disables blocking, only block 25% of this hit
-        // AND do not apply Leech healing / extra durability.
-        Entity attackerEntity = source.getEntity();
-        if (attackerEntity instanceof LivingEntity attacker) {
-            if (attacker.getSecondsToDisableBlocking() > 0.0F && ModEnchantmentHelper.getLevel(level, blockingItem, ModEnchantments.LEECH) > 0) {
-                return damage * 0.75F; // defender takes 75% damage
-            }
+        // Attacker uses a shield-disabling weapon and shield has Leech: only block 25% of the hit, no Leech bonus.
+        if (source.getEntity() instanceof LivingEntity attacker
+                && attacker.getSecondsToDisableBlocking() > 0.0F
+                && ModEnchantmentHelper.getLevel(level, blockingItem, ModEnchantments.LEECH) > 0) {
+            return Optional.of(damage * 0.25F);
         }
 
-        // Successful block: if the blocking item has Leech, heal and take 25% more shield durability.
-        if (blockingItem != null) {
-            Holder.Reference<Enchantment> leechEntry = level.registryAccess()
-                    .lookupOrThrow(Registries.ENCHANTMENT)
-                    .getOrThrow(ModEnchantments.LEECH);
+        Holder.Reference<Enchantment> leechEntry = level.registryAccess()
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(ModEnchantments.LEECH);
 
-            int lvl = EnchantmentHelper.getItemEnchantmentLevel(leechEntry, blockingItem);
-            if (lvl > 0) {
-                // Add +50% durability cost compared to what vanilla just consumed for this block.
-                int vanillaUsed = 0;
-                if (blockingItem.isDamageableItem()) {
-                    vanillaUsed = blockingItem.getDamageValue() - damageBefore;
-                    if (vanillaUsed > 0) {
-                        int extra = Mth.ceil(vanillaUsed * 0.5F);
-                        if (extra > 0) {
-                            blockingItem.hurtAndBreak(extra, defender, defender.getUsedItemHand().asEquipmentSlot());
-                        }
-                    }
+        if (EnchantmentHelper.getItemEnchantmentLevel(leechEntry, blockingItem) > 0) {
+            int vanillaUsed = blockingItem.isDamageableItem()
+                    ? blockingItem.getDamageValue() - damageBefore
+                    : 0;
+            if (vanillaUsed > 0) {
+                int extra = Mth.ceil(vanillaUsed * 0.5F);
+                if (extra > 0) {
+                    blockingItem.hurtAndBreak(extra, defender, defender.getUsedItemHand().asEquipmentSlot());
                 }
-                defender.heal(Mth.ceil(vanillaUsed * 0.15F));
             }
+            defender.heal(Mth.ceil(vanillaUsed * 0.15F));
         }
 
-        return blocked;
+        return result;
     }
 }

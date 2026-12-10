@@ -148,7 +148,7 @@ public final class WeaponsExpandedConfigScreen {
                 .build());
 
         general.addEntry(eb.startBooleanToggle(Component.translatable("config.weaponsexpanded.option.frostbitePotionRecipe"), cfg.frostbitePotionRecipe)
-                .setDefaultValue(true)
+                .setDefaultValue(false)
                 .setTooltip(Component.translatable("config.weaponsexpanded.option.frostbitePotionRecipe.description"))
                 .requireRestart()
                 .setSaveConsumer(v -> cfg.frostbitePotionRecipe = v)

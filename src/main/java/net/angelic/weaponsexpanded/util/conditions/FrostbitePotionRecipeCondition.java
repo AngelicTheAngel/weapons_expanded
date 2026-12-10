@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.angelic.weaponsexpanded.config.WeaponsExpandedConfig;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.RegistryOps;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -17,9 +18,7 @@ public class FrostbitePotionRecipeCondition implements ResourceCondition {
             MapCodec.unit(INSTANCE);
 
     @Override
-    public boolean test(
-            RegistryOps.@Nullable RegistryInfoLookup registryInfo
-    ) {
+    public boolean test(HolderGetter.@org.jspecify.annotations.Nullable Provider registryInfo) {
         return WeaponsExpandedConfig.get().frostbitePotionRecipe;
     }
 
