@@ -293,7 +293,7 @@ public class ModItems {
             settings -> new Item(ModItemProperties.glaive(ToolMaterial.DIAMOND, 4.0F, -2.7F, settings)));
 
     public static final Item NETHERITE_GLAIVE = registerItem("netherite_glaive",
-            settings -> new Item(ModItemProperties.glaive(ToolMaterial.NETHERITE, 4.0F, -2.7F, settings)));
+            settings -> new Item(ModItemProperties.glaive(ToolMaterial.NETHERITE, 4.0F, -2.7F, settings.fireResistant())));
 
     public static final Item WOODEN_HALBERD = registerItem("wooden_halberd",
             settings -> new HalberdItem(ToolMaterial.WOOD, 6.5F, -3.1F, 6.0F, -3.2F, settings.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)));

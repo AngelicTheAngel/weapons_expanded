@@ -9,7 +9,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -60,7 +59,7 @@ public abstract class LeechShieldBlockMixin {
                     ? blockingItem.getDamageValue() - damageBefore
                     : 0;
             if (vanillaUsed > 0) {
-                int extra = Mth.ceil(vanillaUsed * 0.5F);
+                int extra = Mth.ceil(vanillaUsed * 0.25F);
                 if (extra > 0) {
                     blockingItem.hurtAndBreak(extra, defender, defender.getUsedItemHand().asEquipmentSlot());
                 }
