@@ -59,12 +59,11 @@ public abstract class LeechShieldBlockMixin {
 
             int lvl = EnchantmentHelper.getItemEnchantmentLevel(leechEntry, blockingItem);
             if (lvl > 0) {
-                // Add +50% durability cost compared to what vanilla just consumed for this block.
                 int vanillaUsed = 0;
                 if (blockingItem.isDamageableItem()) {
                     vanillaUsed = blockingItem.getDamageValue() - damageBefore;
                     if (vanillaUsed > 0) {
-                        int extra = Mth.ceil(vanillaUsed * 0.5F);
+                        int extra = Mth.ceil(vanillaUsed * 0.25F);
                         if (extra > 0) {
                             blockingItem.hurtAndBreak(extra, defender, defender.getUsedItemHand().asEquipmentSlot());
                         }
