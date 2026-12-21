@@ -141,6 +141,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 offerHalberdRecipe(ModItems.IRON_HALBERD, ItemTags.IRON_TOOL_MATERIALS);
                 offerHalberdRecipe(ModItems.DIAMOND_HALBERD, ItemTags.DIAMOND_TOOL_MATERIALS);
 
+                netheriteSmithing(ModItems.DIAMOND_RAPIER, RecipeCategory.COMBAT, ModItems.NETHERITE_RAPIER);
                 netheriteSmithing(ModItems.DIAMOND_BROADSWORD, RecipeCategory.COMBAT, ModItems.NETHERITE_BROADSWORD);
                 netheriteSmithing(ModItems.DIAMOND_SICKLE, RecipeCategory.COMBAT, ModItems.NETHERITE_SICKLE);
                 netheriteSmithing(ModItems.DIAMOND_SCYTHE, RecipeCategory.COMBAT, ModItems.NETHERITE_SCYTHE);
