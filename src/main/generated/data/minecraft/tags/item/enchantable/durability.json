@@ -3,7 +3,6 @@
     "#weaponsexpanded:blunt",
     "#weaponsexpanded:pierce",
     "weaponsexpanded:longbow",
-    "weaponsexpanded:chain_crossbow",
-    "weaponsexpanded:ritual_dagger"
+    "weaponsexpanded:chain_crossbow"
   ]
 }

@@ -146,6 +146,11 @@
   "tooltip.weaponsexpanded.halberd.piercing": "Piercing",
   "tooltip.weaponsexpanded.halberd.slashing": "Barrido",
 
+  "death.attack.pierce": "%s fue atravesado por %s",
+  "death.attack.pierce.item": "%s fue atravesado por %s utilizando %s",
+  "death.attack.blunt": "%s fue apaleado por %s",
+  "death.attack.blunt.item": "%s fue apaleado por %s con %s",
+
   "subtitles.weaponsexpanded.item.chain_crossbow.chamber": "Cámaras de ballesta de cadena",
   "subtitles.weaponsexpanded.item.chain_crossbow.full": "La ballesta de cadena está llena",
 

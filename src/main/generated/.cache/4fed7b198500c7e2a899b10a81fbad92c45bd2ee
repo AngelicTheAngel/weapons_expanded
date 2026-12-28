@@ -1,6 +1,6 @@
 // 26.3	-999999999-01-01T00:00:00	Weapons Expanded/Weapons Expanded Registry Provider
-8ee22ef304e8b715678ddf42e52febc68b3f1793 data/weaponsexpanded/damage_type/degradation.json
-ed7ad54ca9d8e787f70ecf6e3c0ee4012c16af2b data/weaponsexpanded/damage_type/ritual.json
+fe7904874ff495d48238a785e9b3b5b801104aac data/weaponsexpanded/damage_type/blunt.json
+7c2587b954b6e08954c93f20d232c17a97cb259f data/weaponsexpanded/damage_type/pierce.json
 db6abeeb048577524df35a40c2fd3e1336061e70 data/weaponsexpanded/villager_trade/fletcher/2/emerald_longbow.json
 295644f19bcd972ea403bf48980de976b15133c2 data/weaponsexpanded/villager_trade/fletcher/3/emerald_chain_crossbow.json
 0844e79d80049bbbac16d87002b25e89e19cf67e data/weaponsexpanded/villager_trade/fletcher/4/emerald_dynamite_arrow.json

@@ -34,8 +34,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .forceAddTag(ModItemTags.BLUNT)
                 .forceAddTag(ModItemTags.PIERCE)
                 .add(key(ModItems.LONGBOW))
-                .add(key(ModItems.CHAIN_CROSSBOW))
-                .add(key(ModItems.RITUAL_DAGGER));
+                .add(key(ModItems.CHAIN_CROSSBOW));
 
         builder(ItemTags.MINING_ENCHANTABLE)
                 .forceAddTag(ModItemTags.BLUNT);

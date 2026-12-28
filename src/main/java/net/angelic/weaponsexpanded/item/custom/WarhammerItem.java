@@ -2,7 +2,9 @@ package net.angelic.weaponsexpanded.item.custom;
 
 import java.util.function.Consumer;
 
+import net.angelic.weaponsexpanded.datagen.ModDamageTypes;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -28,7 +30,8 @@ public class WarhammerItem extends Item {
 
     public WarhammerItem(ToolMaterial material, float attackDamage, float attackSpeed, float sharpSideAttackDamage, float sharpSideAttackSpeed, Properties settings) {
         super(settings.sword(material, attackDamage, attackSpeed)
-                .component(DataComponents.WEAPON, new Weapon(1, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS))
+                .component(DataComponents.WEAPON, new Weapon(1, 6.0F))
+                .delayedHolderComponent(DataComponents.DAMAGE_TYPE, ModDamageTypes.BLUNT)
         );
 
         this.weaponsexpanded$bluntSideModifiers = ItemAttributeModifiers.builder()
@@ -85,7 +88,7 @@ public class WarhammerItem extends Item {
         return nbt.getBoolean(WEAPONSEXPANDED$SHARP_SIDE_KEY).orElse(false);
     }
 
-    public void setSharpSide(ItemStack stack, boolean sharpSide) {
+    public void setSharpSide(ItemStack stack, boolean sharpSide, HolderLookup.Provider registries) {
         CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
         CompoundTag nbt = custom != null ? custom.copyTag() : new CompoundTag();
 
@@ -106,14 +109,18 @@ public class WarhammerItem extends Item {
                 sharpSide ? this.weaponsexpanded$sharpSideModifiers : this.weaponsexpanded$bluntSideModifiers
         );
 
-        stack.set(
-                DataComponents.WEAPON,
-                sharpSide ? new Weapon(1) : new Weapon(1, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS)
-        );
+
+        if (!sharpSide) {
+            stack.set(DataComponents.WEAPON, new Weapon(1, 6.0F));
+            stack.set(DataComponents.DAMAGE_TYPE, registries.getOrThrow(ModDamageTypes.BLUNT));
+        } else {
+            stack.set(DataComponents.WEAPON, new Weapon(1));
+            stack.remove(DataComponents.DAMAGE_TYPE);
+        }
     }
 
-    public void toggleSharpSide(ItemStack stack) {
+    public void toggleSharpSide(ItemStack stack, HolderLookup.Provider registries) {
         boolean next = !isSharpSide(stack);
-        setSharpSide(stack, next);
+        setSharpSide(stack, next, registries);
     }
 }

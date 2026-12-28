@@ -146,6 +146,11 @@
   "tooltip.weaponsexpanded.halberd.piercing": "Piercing",
   "tooltip.weaponsexpanded.halberd.slashing": "Kehren",
 
+  "death.attack.pierce": "%s wurde von %s durchbohrt",
+  "death.attack.pierce.item": "%s wurde von %s mit %s durchbohrt",
+  "death.attack.blunt": "%s wurde von %s zu Tode geprügelt",
+  "death.attack.blunt.item": "%s wurde von %s mit %s zu Tode geprügelt",
+
   "subtitles.weaponsexpanded.item.chain_crossbow.chamber": "Kettenarmbrustkammern",
   "subtitles.weaponsexpanded.item.chain_crossbow.full": "Die Kettenarmbrust ist vollständig geladen",
 
