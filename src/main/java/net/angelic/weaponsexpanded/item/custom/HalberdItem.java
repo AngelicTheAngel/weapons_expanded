@@ -1,6 +1,8 @@
 package net.angelic.weaponsexpanded.item.custom;
 
+import net.angelic.weaponsexpanded.datagen.ModDamageTypes;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -84,7 +86,7 @@ public class HalberdItem extends Item {
         return nbt.getBoolean(WEAPONSEXPANDED$HALBERD_PIERCE_KEY).orElse(false);
     }
 
-    public void setPiercing(ItemStack stack, boolean piercing) {
+    public void setPiercing(ItemStack stack, boolean piercing, HolderLookup.Provider registries) {
         CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
         CompoundTag nbt = (custom != null) ? custom.copyTag() : new CompoundTag();
 
@@ -106,6 +108,7 @@ public class HalberdItem extends Item {
         );
 
         if(piercing) {
+            stack.set(DataComponents.DAMAGE_TYPE, registries.getOrThrow(ModDamageTypes.PIERCE));
             stack.set(DataComponents.MINIMUM_ATTACK_CHARGE, 1.0F);
             stack.set(DataComponents.ATTACK_RANGE, new AttackRange(2.0F, 4.5F, 2.0F, 6.5F, 0.125F, 0.5F));
             stack.set(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 23));
@@ -113,15 +116,16 @@ public class HalberdItem extends Item {
                     Optional.of(SoundEvents.SPEAR_ATTACK),
                     Optional.of(SoundEvents.SPEAR_HIT)));
         } else {
+            stack.remove(DataComponents.DAMAGE_TYPE);
             stack.remove(DataComponents.MINIMUM_ATTACK_CHARGE);
             stack.remove(DataComponents.ATTACK_ANIMATION);
             stack.remove(DataComponents.PIERCING_WEAPON);
-            stack.set(DataComponents.ATTACK_RANGE, new AttackRange(1.0F, 3.5F, 1.0F, 5.5F, 0F, 0.5F));
+            stack.set(DataComponents.ATTACK_RANGE, new AttackRange(0.5F, 3.5F, 0.5F, 5.5F, 0F, 0.5F));
         }
     }
 
-    public void togglePiercing(ItemStack stack) {
+    public void togglePiercing(ItemStack stack, HolderLookup.Provider registries) {
         boolean next = !isPiercing(stack);
-        setPiercing(stack, next);
+        setPiercing(stack, next, registries);
     }
 }

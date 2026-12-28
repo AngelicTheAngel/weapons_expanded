@@ -3,7 +3,7 @@
 47148f548e7150b0f826016fc0d05675f69939bc data/minecraft/tags/item/axes.json
 f3cfd4baa044bb19a6f422d91ec15d6321bd6d71 data/minecraft/tags/item/enchantable/bow.json
 25f9f224421c38040fd27f91b433a834886df9db data/minecraft/tags/item/enchantable/crossbow.json
-8cb91a982169ed87acea37f7de1a554e2961ee06 data/minecraft/tags/item/enchantable/durability.json
+ac78cedbb286fac6357bdf2c523fa4bfea38ef20 data/minecraft/tags/item/enchantable/durability.json
 3c300f276987550e94ab58ed3312a6cde180c68b data/minecraft/tags/item/enchantable/melee_weapon.json
 db2e309ed73c64f1e644b7a3ebc8e0f2e5066a57 data/minecraft/tags/item/enchantable/mining.json
 68cac0562c2a3f92fc3c570141f21ad04cf944f0 data/minecraft/tags/item/piglin_loved.json

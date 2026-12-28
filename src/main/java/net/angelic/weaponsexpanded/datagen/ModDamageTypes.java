@@ -12,15 +12,15 @@ import net.minecraft.world.level.Level;
 
 public class ModDamageTypes {
 
-    public static final ResourceKey<DamageType> RITUAL = ResourceKey.create(Registries.DAMAGE_TYPE,
-            Identifier.fromNamespaceAndPath(WeaponsExpanded.MOD_ID, "ritual"));
+    public static final ResourceKey<DamageType> PIERCE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            Identifier.fromNamespaceAndPath(WeaponsExpanded.MOD_ID, "pierce"));
 
-    public static final ResourceKey<DamageType> DEGRADATION = ResourceKey.create(Registries.DAMAGE_TYPE,
-            Identifier.fromNamespaceAndPath(WeaponsExpanded.MOD_ID, "degradation"));
+    public static final ResourceKey<DamageType> BLUNT = ResourceKey.create(Registries.DAMAGE_TYPE,
+            Identifier.fromNamespaceAndPath(WeaponsExpanded.MOD_ID, "blunt"));
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
-        context.register(RITUAL, new DamageType("ritual", 0.1f, DamageEffects.HURT));
-        context.register(DEGRADATION, new DamageType("degradation", 0.1f, DamageEffects.HURT));
+        context.register(PIERCE, new DamageType("pierce", 0.1f, DamageEffects.HURT));
+        context.register(BLUNT, new DamageType("blunt", 0.1f, DamageEffects.HURT));
     }
 
     public static DamageSource create(Level level, ResourceKey<DamageType> key) {

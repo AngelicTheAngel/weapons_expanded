@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -127,9 +128,10 @@ public class WeaponsExpanded implements ModInitializer {
 
     private static void weaponsexpanded$toggleWarhammerMode(Player player) {
         ItemStack stack = player.getMainHandItem();
+        HolderLookup.Provider registries = player.level().registryAccess();
         if (!(stack.getItem() instanceof WarhammerItem warhammer)) return;
 
-        warhammer.toggleSharpSide(stack);
+        warhammer.toggleSharpSide(stack, registries);
         if (player.getOffhandItem().getItem() instanceof ShieldItem shield && WeaponsExpandedConfig.get().weaponModeSwapSetsShieldCooldown) {
             player.getCooldowns().addCooldown(shield.getDefaultInstance(), 20);
         }
@@ -138,9 +140,10 @@ public class WeaponsExpanded implements ModInitializer {
 
     private static void weaponsexpanded$toggleHalberdMode(Player player) {
         ItemStack stack = player.getMainHandItem();
+        HolderLookup.Provider registries = player.level().registryAccess();
         if (!(stack.getItem() instanceof HalberdItem halberd)) return;
 
-        halberd.togglePiercing(stack);
+        halberd.togglePiercing(stack, registries);
         if (player.getOffhandItem().getItem() instanceof ShieldItem shield && WeaponsExpandedConfig.get().weaponModeSwapSetsShieldCooldown) {
             player.getCooldowns().addCooldown(shield.getDefaultInstance(), 20);
         }
