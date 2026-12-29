@@ -47,7 +47,7 @@ public abstract class LeechShieldBlockMixin {
         if (source.getEntity() instanceof LivingEntity attacker
                 && attacker.getSecondsToDisableBlocking() > 0.0F
                 && ModEnchantmentHelper.getLevel(level, blockingItem, ModEnchantments.LEECH) > 0) {
-            return Optional.of(damage * 0.25F);
+            return Optional.of(damage * 0.35F);
         }
 
         Holder.Reference<Enchantment> leechEntry = level.registryAccess()
@@ -59,12 +59,12 @@ public abstract class LeechShieldBlockMixin {
                     ? blockingItem.getDamageValue() - damageBefore
                     : 0;
             if (vanillaUsed > 0) {
-                int extra = Mth.ceil(vanillaUsed * 0.25F);
+                int extra = Mth.ceil(vanillaUsed * 0.35F);
                 if (extra > 0) {
                     blockingItem.hurtAndBreak(extra, defender, defender.getUsedItemHand().asEquipmentSlot());
                 }
             }
-            defender.heal(Mth.ceil(vanillaUsed * 0.15F));
+            defender.heal(damage * 0.175F);
         }
 
         return result;
