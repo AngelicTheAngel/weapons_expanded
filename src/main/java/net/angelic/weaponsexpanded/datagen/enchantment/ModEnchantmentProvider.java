@@ -29,6 +29,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("NullableProblems")
 public class ModEnchantmentProvider extends FabricDynamicRegistryProvider {
     public ModEnchantmentProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
@@ -136,8 +137,8 @@ public class ModEnchantmentProvider extends FabricDynamicRegistryProvider {
                                         context.lookup(Registries.ITEM).getOrThrow(ModItemTags.CLEAVING_ENCHANTABLE),
                                         2,
                                         3,
-                                        Enchantment.dynamicCost(20, 9),
                                         Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
                                         4,
                                         EquipmentSlotGroup.MAINHAND
                                 )
